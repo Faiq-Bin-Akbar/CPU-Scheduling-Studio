@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101b24" />
+  <title>CPU Scheduling Studio — NUTECH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="NUTECH CPU Scheduling Studio home">
+        <span class="brand-mark">N</span>
+        <span class="brand-copy"><strong>NUTECH</strong><small>SYSTEMS LAB / 01</small></span>
+      </a>
+      <div class="topbar-meta"><span class="live-dot"></span> INTERACTIVE SIMULATION <span class="meta-divider">/</span> OPERATING SYSTEMS</div>
+      <div class="version">BUILD <span>01.26</span></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">PROCESS MANAGEMENT <span>—</span> CPU SCHEDULING</p>
+          <h1>Scheduling,<br><em>made visible.</em></h1>
+          <p class="hero-description">Model process execution, inspect CPU time allocation, and compare two classic non-preemptive scheduling strategies.</p>
+        </div>
+        <div class="hero-index">
+          <span class="index-label">SIMULATION MODULE</span>
+          <span class="index-number">01<span>/</span>02</span>
+          <span class="index-rule"></span>
+          <span class="index-caption">FCFS + NON-PREEMPTIVE SJF</span>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="input-panel panel">
+          <div class="panel-heading">
+            <div><p class="section-kicker">01 / INPUT</p><h2>Process queue</h2></div>
+            <span class="count-pill" id="process-count">04 PROCESSES</span>
+          </div>
+          <p class="panel-intro">Define the workload. Each row represents one process entering the ready queue.</p>
+
+          <div class="table-wrap input-table-wrap">
+            <table class="process-table">
+              <thead><tr><th>PID</th><th>ARRIVAL</th><th>BURST</th><th>PRIORITY</th><th></th></tr></thead>
+              <tbody id="process-rows"></tbody>
+            </table>
+          </div>
+          <div class="input-actions">
+            <button class="text-button" id="add-process" type="button"><span>＋</span> Add process</button>
+            <button class="text-button muted" id="reset-sample" type="button">Restore sample</button>
+          </div>
+          <div class="input-note"><span class="note-symbol">i</span><span>Priority is retained as input data. These two algorithms schedule by arrival and burst time, not priority.</span></div>
+          <button class="run-button" id="run-simulation" type="button"><span>Run simulation</span><span class="run-arrow">↗</span></button>
+          <p class="validation-message" id="validation-message" role="alert"></p>
+        </aside>
+
+        <section class="results-area">
+          <div class="results-heading">
+            <div><p class="section-kicker">02 / OUTPUT</p><h2>Execution analysis</h2></div>
+            <span class="status-chip" id="run-status"><span class="status-dot"></span> AWAITING RUN</span>
+          </div>
+
+          <div class="metric-grid" id="comparison-metrics">
+            <article class="metric-card"><span class="metric-label">FCFS · AVG WAITING</span><strong id="fcfs-wait">—</strong><small>time units</small></article>
+            <article class="metric-card"><span class="metric-label">SJF · AVG WAITING</span><strong id="sjf-wait">—</strong><small>time units</small></article>
+            <article class="metric-card accent-card"><span class="metric-label">WAITING TIME SAVED</span><strong id="time-saved">—</strong><small id="saved-caption">SJF compared with FCFS</small></article>
+          </div>
+
+          <div class="algorithm-card panel">
+            <div class="algorithm-header">
+              <div><span class="algorithm-tag">ALGORITHM A</span><h3>First Come, First Served <small>FCFS</small></h3></div>
+              <p class="algorithm-rule">ORDER <b>ARRIVAL TIME</b></p>
+            </div>
+            <div class="gantt-container">
+              <div class="gantt-track" id="fcfs-gantt"><div class="empty-state">Run the simulation to generate the execution timeline.</div></div>
+              <div class="timeline" id="fcfs-timeline"></div>
+            </div>
+            <div class="result-table-wrap">
+              <table class="result-table"><thead><tr><th>PID</th><th>ARRIVAL</th><th>BURST</th><th>START</th><th>COMPLETE</th><th>WAIT</th><th>TURNAROUND</th></tr></thead><tbody id="fcfs-results"></tbody></table>
+            </div>
+            <div class="algorithm-footer"><span>AVERAGE WAITING <b id="fcfs-avg-wait">—</b></span><span>AVERAGE TURNAROUND <b id="fcfs-avg-turn">—</b></span></div>
+          </div>
+
+          <div class="algorithm-card panel">
+            <div class="algorithm-header">
+              <div><span class="algorithm-tag teal-tag">ALGORITHM B</span><h3>Shortest Job First <small>SJF · NON-PREEMPTIVE</small></h3></div>
+              <p class="algorithm-rule">ORDER <b>SHORTEST AVAILABLE BURST</b></p>
+            </div>
+            <div class="gantt-container">
+              <div class="gantt-track" id="sjf-gantt"><div class="empty-state">Run the simulation to generate the execution timeline.</div></div>
+              <div class="timeline" id="sjf-timeline"></div>
+            </div>
+            <div class="result-table-wrap">
+              <table class="result-table"><thead><tr><th>PID</th><th>ARRIVAL</th><th>BURST</th><th>START</th><th>COMPLETE</th><th>WAIT</th><th>TURNAROUND</th></tr></thead><tbody id="sjf-results"></tbody></table>
+            </div>
+            <div class="algorithm-footer"><span>AVERAGE WAITING <b id="sjf-avg-wait">—</b></span><span>AVERAGE TURNAROUND <b id="sjf-avg-turn">—</b></span></div>
+          </div>
+
+          <div class="insight-strip" id="insight-strip">
+            <span class="insight-icon">↳</span><p><strong>What to look for</strong> — Run a workload to see how process arrival and burst times change the execution order and average waiting time.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+    <footer class="footer"><span>NUTECH · OPERATING SYSTEMS PROJECT</span><span>FCFS / SJF <i>·</i> NON-PREEMPTIVE MODEL</span><span>DESIGNED FOR CLARITY</span></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
